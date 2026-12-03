@@ -1,0 +1,223 @@
+<div class="landing-page">
+
+    <!-- SECÇÃO 1: HERO (100% DA TELA) -->
+    <section class="lp-hero">
+        <div class="lp-hero-texto">
+            <h1>Controle de Estoque<br>Nutricional</h1>
+            <p>Bem-vindo ao site de controle de estoque nutricional do SESI.</p>
+            <a href="/usuarios/login" class="botao-entrar-home">Entrar</a>
+        </div>
+
+        <!-- Selo "? by ORYZON" no canto inferior esquerdo -->
+        <a href="/oryzon" class="selo-oryzon" title="Conheça a ORYZON">
+            <span class="oryzon-interrogacao">?</span>
+            <span class="oryzon-texto">by <strong>ORYZON</strong></span>
+        </a>
+    </section>
+
+    <!-- DIVISOR VERDE ESCURO -->
+    <div class="lp-divisor"></div>
+
+    <!-- SECÇÃO 2: PROGRAMAS E SERVIÇOS DE NUTRIÇÃO (4 CARDS EM CARROSSEL) -->
+    <section class="lp-programas">
+        <div class="lp-container">
+            <h2>Programas e Serviços<br>de Nutrição.</h2>
+            <p class="lp-subtitulo">
+                Ações integradas que unem qualidade nutricional, segurança alimentar e pedagogia nas escolas SESI-SP.
+            </p>
+
+            <div class="carrossel-wrapper">
+                <button type="button" class="carrossel-seta" onclick="moverCarrossel(-1)" aria-label="Anterior">&#10094;</button>
+
+                <div class="lp-cards-grid" id="carrosselCards">
+                    <!-- Card 1 -->
+                    <div class="lp-card-servico">
+                        <img src="/img/card1.jpg" alt="Alimentação Escolar Balanceada">
+                        <div class="lp-card-overlay">
+                            <h3>Alimentação Escolar Balanceada:</h3>
+                            <p>Elaboração de cardápios saudáveis e variados por nutricionistas, respeitando as necessidades nutricionais de cada faixa etária.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="lp-card-servico">
+                        <img src="/img/card2.jpg" alt="Educação Alimentar e Nutricional">
+                        <div class="lp-card-overlay">
+                            <h3>Educação Alimentar e Nutricional (EAN):</h3>
+                            <p>Oficinas culinárias, hortas escolares e atividades lúdicas em sala de aula para incentivar o consumo de frutas, legumes e verduras.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="lp-card-servico">
+                        <img src="/img/card3.jpg" alt="Atenção às Restrições Alimentares">
+                        <div class="lp-card-overlay">
+                            <h3>Atenção às Restrições Alimentares:</h3>
+                            <p>Acompanhamento e adaptação de cardápios para estudantes com alergias, intolerâncias (como glúten e lactose) ou condições médicas específicas mediante laudo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="lp-card-servico">
+                        <img src="/img/card4.jpg" alt="Segurança e Qualidade dos Alimentos">
+                        <div class="lp-card-overlay">
+                            <h3>Segurança e Qualidade dos Alimentos:</h3>
+                            <p>Controle rigoroso de boas práticas na cozinha e no refeitório, com capacitação contínua das equipes de preparo e atendimento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="carrossel-seta" onclick="moverCarrossel(1)" aria-label="Próximo">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVISOR VERDE ESCURO COM LOGO SESI -->
+    <div class="lp-divisor lp-divisor-logo">
+        <img src="/img/Logo_SESI_vermelho.jpg" alt="Logo SESI">
+    </div>
+
+    <!-- SECÇÃO 3: SOBRE A NUTRIÇÃO NO SESI-SP -->
+    <section class="lp-sobre">
+        <div class="lp-sobre-container">
+
+            <!-- Coluna Esquerda: Conteúdo Institucional -->
+            <div class="lp-sobre-info">
+                <span class="lp-selo">Compromisso SESI-SP</span>
+                <h2>Alimentação saudável que transforma o aprendizado.</h2>
+                <p>
+                    No SESI-SP, acreditamos que a nutrição escolar é parte fundamental do processo educativo. O refeitório funciona como uma extensão da sala de aula, promovendo autonomia, socialização e hábitos saudáveis para toda a vida.
+                </p>
+
+                <div class="lp-pilares">
+                    <div class="lp-pilar-card">
+                        <strong>100%</strong>
+                        <span>Cardápios elaborados por nutricionistas</span>
+                    </div>
+                    <div class="lp-pilar-card">
+                        <strong>In Natura</strong>
+                        <span>Prioridade para alimentos frescos e naturais</span>
+                    </div>
+                    <div class="lp-pilar-card">
+                        <strong>Inclusão</strong>
+                        <span>Atenção às restrições e alergias alimentares</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Quadro-Negro Ilustrado -->
+            <div class="lp-quadro-wrapper">
+                <img src="/img/quadro_sobre.png" alt="Sobre a Nutrição no SESI-SP" class="lp-img-quadro">
+                <div class="lp-quadro-texto">
+                    <h3>Sobre a Nutrição no SESI-SP.</h3>
+                    <p>
+                        Nossa equipe técnica atua diariamente para oferecer refeições frescas, nutritivas e saborosas, priorizando alimentos in natura e minimamente processados.
+                    </p>
+                    <p>
+                        • Controle rigoroso de estoque e validade.<br>
+                        • Segurança alimentar em todas as etapas.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVISOR VERDE ESCURO COM LOGO SESI -->
+    <div class="lp-divisor lp-divisor-logo">
+        <img src="/img/Logo_SESI_vermelho.jpg" alt="Logo SESI">
+    </div>
+
+    <!-- SECÇÃO 4: CANAL DE ATENDIMENTO - NUTRIÇÃO ESCOLAR -->
+    <section class="lp-atendimento">
+        <h2 class="lp-titulo-atendimento">Canal de atendimento - Nutrição escolar</h2>
+
+        <div class="lp-form-card">
+            <!-- Banner superior do Card -->
+            <div class="lp-form-banner">
+                <div class="lp-banner-texto">
+                    <img src="/img/Logo_SESI_vermelho.jpg" alt="SESI" class="lp-mini-logo">
+                    <h3>Canal de atendimento –<br>Nutrição Escolar</h3>
+                    <p>Pais, responsáveis e comunidade escolar podem entrar em contato para enviar dúvidas, dar sugestões ou solicitar acompanhamento nutricional.</p>
+                </div>
+                <div class="lp-banner-ilustracao">
+                    <span class="lp-badge-nutri">🥗 Nutrição SESI-SP</span>
+                </div>
+            </div>
+
+            <!-- Corpo do Formulário -->
+            <div class="lp-form-corpo">
+                <div class="lp-fale-conosco">
+                    <div class="lp-fale-icone">💬</div>
+                    <div>
+                        <h4>Fale Conosco</h4>
+                        <span>Preencha o formulário abaixo para enviar sua solicitação. Nossa equipe nutricional retornará o contato o mais breve possível.</span>
+                    </div>
+                </div>
+
+                <form action="#" method="post" class="lp-form" onsubmit="event.preventDefault(); alert('Solicitação enviada com sucesso para a equipe de Nutrição do SESI!'); this.reset();">
+                    <label>👤 Nome do Responsável <span class="obrigatorio">*</span></label>
+                    <input type="text" placeholder="Digite seu nome completo" required>
+
+                    <label>🎓 Nome do Aluno e Série/Turma <span class="obrigatorio">*</span></label>
+                    <input type="text" placeholder="Informe o nome do aluno e sua série/turma" required>
+
+                    <label>✉️ E-mail ou WhatsApp <span class="obrigatorio">*</span></label>
+                    <input type="text" placeholder="Digite seu e-mail ou número de WhatsApp" required>
+
+                    <label>📋 Motivo do Contato <span class="obrigatorio">*</span></label>
+                    <select required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="duvida">Dúvida sobre cardápio</option>
+                        <option value="restricao">Restrição ou alergia alimentar</option>
+                        <option value="acompanhamento">Solicitar acompanhamento nutricional</option>
+                        <option value="sugestao">Sugestão ou elogio</option>
+                    </select>
+
+                    <label>💭 Mensagem <span class="obrigatorio">*</span></label>
+                    <textarea rows="3" placeholder="Escreva sua mensagem aqui..." required></textarea>
+
+                    <button type="submit" class="lp-btn-enviar">➤ Enviar Solicitação</button>
+                </form>
+
+                <!-- Informações da Unidade -->
+                <div class="lp-info-unidade">
+                    <h5>ℹ️ Informações da Unidade</h5>
+                    <div class="lp-info-grid">
+                        <div>
+                            <strong>🏫 Unidade Escolar</strong>
+                            <span>SESI 025</span>
+                        </div>
+                        <div>
+                            <strong>📍 Cidade</strong>
+                            <span>Andradina - SP</span>
+                        </div>
+                        <div>
+                            <strong>📞 Telefone / WhatsApp</strong>
+                            <span>(18) 3702-4150</span>
+                        </div>
+                        <div>
+                            <strong>✉️ E-mail da Nutrição</strong>
+                            <span>nutricao@sesisp.org.br</span>
+                        </div>
+                        <div>
+                            <strong>🕒 Horário de Atendimento</strong>
+                            <span>Segunda a Sexta<br>07h30 às 17h00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function moverCarrossel(direcao) {
+        const container = document.getElementById('carrosselCards');
+        container.scrollBy({
+            left: direcao * 370,
+            behavior: 'smooth'
+        });
+    }
+</script>

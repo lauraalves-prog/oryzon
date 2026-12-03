@@ -1,0 +1,63 @@
+
+<% if (mensagem) { %>
+    <p class="mensagem-alerta">
+        <%= mensagem %>
+    </p>
+<% } %>
+
+
+<!-- teste  -->
+ <div class="home-dashboard">
+    <% if (mensagem) { %>
+        <p class="mensagem-alerta">
+            <%= mensagem %>
+        </p>
+    <% } %>
+
+    <div class="home-grid">
+        <!-- Card 1: Usuários -->
+        <a href="/usuarios/listar" class="home-card">
+            <div class="home-card-inner">
+                <span class="home-icon">👤</span>
+                <span class="home-label">Usuários</span>
+            </div>
+        </a>
+
+        <!-- Centro Superior: Logo SESI -->
+        <div class="home-logo-centro">
+            <img src="/img/Logo_SESI_vermelho.jpg" alt="Logo SESI">
+        </div>
+
+        <!-- Card 2: Estoque -->
+        <a href="/movimentacoes/listar_estoque" class="home-card">
+            <div class="home-card-inner">
+                <span class="home-icon">📦</span>
+                <span class="home-label">Estoque</span>
+            </div>
+        </a>
+
+        <!-- Card 3: Categoria -->
+        <a href="/categorias/listar" class="home-card">
+            <div class="home-card-inner">
+                <span class="home-icon">🍎</span>
+                <span class="home-label">Categoria</span>
+            </div>
+        </a>
+
+        <!-- Card 4: Produtos -->
+        <a href="/produtos/listar" class="home-card">
+            <div class="home-card-inner">
+                <span class="home-icon">🍋</span>
+                <span class="home-label">Produtos</span>
+            </div>
+        </a>
+
+        <!-- Card 5: Movimentação -->
+        <a href="/movimentacoes/listar" class="home-card">
+            <div class="home-card-inner">
+                <span class="home-icon">👆</span>
+                <span class="home-label">Movimentação</span>
+            </div>
+        </a>
+    </div>
+</div>

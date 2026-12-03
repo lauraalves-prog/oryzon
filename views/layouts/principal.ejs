@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque Nutricional - SESI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container-principal">
+        <header class="header-main">
+            <div class="header-content">
+                <nav class="nav-menu">
+                    <div class="nav-logo">
+                        <a href="/index" class="seta-voltar" title="Voltar ao Menu">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 9H11V5l-8 7 8 7v-4h9V9z"/>
+                            </svg>
+                        </a>
+                        <img src="/img/Logo_SESI_vermelho.jpg" alt="Logo sesi" class="rounded-lg">
+                    </div>
+
+                    <% if (usuarioLogado) { %>
+                        <ul class="nav-links">
+                            <li><a href="/painel" class="nav-link">Painel</a></li>
+                            <li><a href="/usuarios/logout" class="nav-link">Sair</a></li>
+                        </ul>
+                    <% } %>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <%- body %>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 SESI / SENAI
+    </footer>
+</body>
+</html>
