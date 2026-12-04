@@ -1,6 +1,23 @@
 /* ==========================================================================
+   MAPA RÁPIDO DO ARQUIVO (public/css/style.css)
+   --------------------------------------------------------------------------
+   1. RESET & FUNDO PADRÃO ......... Aplica-se a todo o sistema
+   2. LAYOUT BASE (HEADER/FOOTER) .. views/layouts/principal.ejs
+   3. LOGIN & CADASTRO ............. views/login.ejs, views/novo_usuario.ejs e alterar_*
+   4. MENU PRINCIPAL INTERNO ....... views/index.ejs (grade de 5 botões)
+   5. TABELAS & CRUD ............... views/produto.ejs, categoria.ejs, usuario.ejs, movimentacao.ejs
+   6. PAINEL & GRÁFICOS ............ views/painel.ejs (Chart.js)
+   7. LANDING PAGE SESI ............ views/home.ejs (4 seções + selo Oryzon)
+   8. PÁGINA DA EMPRESA ORYZON ..... views/oryzon.ejs (layout próprio)
+   9. AJUSTES RESPONSIVOS PARA CELULAR (ORYZON E QUADRO DA LANDING PAGE)
+   ========================================================================== */
+
+
+/* ==========================================================================
    1. RESET & CONFIGURAÇÕES GLOBAIS
    ========================================================================== */
+
+/* Zera margens/espaçamentos padrão do navegador e define a fonte Arial em todo o site */
 * {
     margin: 0;
     padding: 0;
@@ -8,6 +25,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Garante altura/largura total da janela e impede rolagem horizontal indesejada */
 body, html {
     height: 100%;
     width: 100%;
@@ -15,7 +33,7 @@ body, html {
     overflow-x: hidden;
 }
 
-/* Fundo padrão estático com ilustração de alimentos */
+/* Define a imagem de alimentos fixa no fundo das telas internas do sistema */
 body, .container-principal {
     background-image: url('/img/Fundo_alimentos.png');
     background-repeat: no-repeat;
@@ -24,9 +42,12 @@ body, .container-principal {
     background-size: cover;
 }
 
+
 /* ==========================================================================
-   2. ESTRUTURA BASE (LAYOUT PRINCIPAL, HEADER E FOOTER)
+   2. ESTRUTURA BASE (views/layouts/principal.ejs)
    ========================================================================== */
+
+/* Contêiner geral que envolve cabeçalho, conteúdo e rodapé das páginas do SESI */
 .container-principal {
     display: flex;
     flex-direction: column;
@@ -35,7 +56,7 @@ body, .container-principal {
     position: relative;
 }
 
-/* Bordas verticais laterais que delimitam a coluna central nas telas de login/cadastro */
+/* Cria as duas linhas verticais laterais que emolduram a caixa central no login/cadastro */
 .container-principal::before,
 .container-principal::after {
     content: "";
@@ -48,17 +69,19 @@ body, .container-principal {
     z-index: 1;
 }
 
+/* Linha vertical da esquerda */
 .container-principal::before {
     left: 0;
     border-right: 2px solid #3e4f3b;
 }
 
+/* Linha vertical da direita */
 .container-principal::after {
     right: 0;
     border-left: 2px solid #3e4f3b;
 }
 
-/* Barra superior fixa (Header) */
+/* Barra superior fixa verde-escura (Header) presente em todas as telas do SESI */
 .header-main {
     position: fixed;
     top: 0;
@@ -73,6 +96,7 @@ body, .container-principal {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
+/* Alinha os elementos internos do cabeçalho horizontalmente */
 .header-content {
     width: 100%;
     display: flex;
@@ -81,6 +105,7 @@ body, .container-principal {
     margin: 5px;
 }
 
+/* Distribui a logo à esquerda e os links do menu à direita */
 .nav-menu {
     display: flex;
     justify-content: space-between;
@@ -88,6 +113,7 @@ body, .container-principal {
     width: 100%;
 }
 
+/* Bloco da logo SESI no canto superior esquerdo */
 .nav-logo {
     display: flex;
     align-items: center;
@@ -97,18 +123,21 @@ body, .container-principal {
     font-size: 15px;
 }
 
+/* Tamanho da imagem da logo SESI no cabeçalho */
 .nav-logo img {
     width: 7rem;
     height: 2rem;
     margin-right: 0.75rem;
 }
 
+/* Lista horizontal dos links ("Painel", "Sair") no topo direito */
 .nav-links {
     display: flex;
     list-style: none;
     gap: 20px;
 }
 
+/* Estilo do texto dos links do menu superior */
 .nav-link {
     color: #ffffff;
     text-decoration: none;
@@ -117,11 +146,12 @@ body, .container-principal {
     transition: color 0.2s ease;
 }
 
+/* Destaca os links do menu superior em vermelho ao passar o mouse */
 .nav-link:hover {
     color: #d31820;
 }
 
-/* Seta de retorno ao menu (exibida apenas nas páginas com tabela) */
+/* Seta de voltar ao menu principal (fica oculta por padrão nas telas sem tabela) */
 .seta-voltar {
     display: none;
     color: rgb(188, 217, 190);
@@ -134,11 +164,12 @@ body, .container-principal {
     color: #ffffff;
 }
 
+/* Faz a seta de voltar aparecer automaticamente apenas quando a página possui uma <table> */
 .container-principal:has(table) .seta-voltar {
     display: inline-flex;
 }
 
-/* Rodapé fixo (Footer) */
+/* Barra inferior fixa verde-escura (Footer: "© 2026 SESI / SENAI") */
 footer {
     position: fixed;
     bottom: 0;
@@ -153,14 +184,18 @@ footer {
     font-size: 12px;
 }
 
+
 /* ==========================================================================
-   3. ÁREA CENTRAL PADRÃO (LOGIN, CADASTRO E FORMULÁRIOS)
+   3. ÁREA CENTRAL DE LOGIN, CADASTRO E FORMULÁRIOS INTERNOS
+   Atua em: views/login.ejs, views/novo_usuario.ejs e views/alterar_*.ejs
    ========================================================================== */
+
+/* Faixa verde central onde ficam os cartões de login, cadastro e edição */
 .main-content {
     position: relative;
     z-index: 2;
     width: 50%;
-    margin: 50px auto 35px auto;
+    margin: 50px auto 35px auto; /* Compensa a altura do header (50px) e footer (35px) */
     min-height: calc(100vh - 85px);
     background-color: #4a6246;
     display: flex;
@@ -170,7 +205,7 @@ footer {
     padding: 20px;
 }
 
-/* Badge vermelho "SESI" exibido acima dos cards de login/cadastro */
+/* Retângulo vermelho "SESI" exibido automaticamente acima dos formulários */
 .main-content::before {
     content: "SESI";
     display: block;
@@ -187,7 +222,7 @@ footer {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Cartão branco central de formulários */
+/* Cartão branco que envolve os campos de login, novo usuário e edição */
 .card-login, .card {
     background-color: #ffffff;
     width: 800px;
@@ -198,6 +233,7 @@ footer {
     text-align: center;
 }
 
+/* Título vermelho sublinhado dentro do cartão branco */
 .card-title {
     color: #d31820;
     font-size: 15px;
@@ -206,6 +242,7 @@ footer {
     margin-bottom: 20px;
 }
 
+/* Mensagem de erro ou aviso exibida acima dos campos de login */
 .mensagem-alerta {
     color: #d31820;
     font-size: 12px;
@@ -213,22 +250,25 @@ footer {
     font-weight: bold;
 }
 
-/* Campos e botões dos formulários de autenticação/cadastro */
+/* Organiza os campos do formulário em coluna */
 .form-login {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+/* Rótulo visível alinhado à esquerda acima do campo */
 .labelA {
     text-align: left;
     font-size: small;
 }
 
+/* Oculta rótulos auxiliares marcados com .label */
 .label {
     display: none;
 }
 
+/* Caixa de texto padrão dos formulários */
 .input-form {
     width: 100%;
     padding: 10px 12px;
@@ -239,10 +279,12 @@ footer {
     transition: border-color 0.2s ease;
 }
 
+/* Destaca a borda do campo em vermelho quando selecionado */
 .input-form:focus {
     border-color: #d31820;
 }
 
+/* Botão vermelho arredondado de envio ("Entrar", "Salvar", "Cadastrar") */
 .botao-form {
     background-color: #d31820;
     color: #ffffff;
@@ -261,6 +303,7 @@ footer {
     background-color: #b01218;
 }
 
+/* Links vermelhos abaixo dos formulários (ex.: "Cadastrar-se" / "Voltar") */
 .link-claro {
     color: #d31820;
     font-size: 12px;
@@ -270,6 +313,7 @@ footer {
     display: inline-block;
 }
 
+/* Em telas menores que 850px, remove as faixas laterais e expande a área central */
 @media (max-width: 850px) {
     .container-principal::before,
     .container-principal::after {
@@ -281,13 +325,17 @@ footer {
     }
 }
 
+
 /* ==========================================================================
-   4. MENU PRINCIPAL INTERNO (INDEX.EJS - GRADE DE 5 BOTÕES)
+   4. MENU PRINCIPAL INTERNO (views/index.ejs)
    ========================================================================== */
+
+/* Esconde o "SESI" vermelho automático do topo na tela do menu, pois a logo vai no meio da grade */
 .main-content:has(.home-dashboard)::before {
     display: none;
 }
 
+/* Contêiner central do menu pós-login */
 .home-dashboard {
     width: 100%;
     display: flex;
@@ -297,6 +345,7 @@ footer {
     padding: 15px 10px;
 }
 
+/* Grade de 3 colunas que organiza os 5 botões de acesso + logo SESI no centro */
 .home-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -307,6 +356,7 @@ footer {
     justify-items: center;
 }
 
+/* Moldura externa verde-escura de cada botão do menu */
 .home-card {
     background-color: #364633;
     border: 1px solid #2b3829;
@@ -319,12 +369,14 @@ footer {
     transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Efeito de elevação ao passar o mouse sobre um card do menu */
 .home-card:hover {
     transform: translateY(-4px);
     background-color: #2b3829;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
 }
 
+/* Interior verde-menta claro onde ficam o ícone e o nome do módulo */
 .home-card-inner {
     background-color: #c5d9c4;
     height: 110px;
@@ -336,11 +388,13 @@ footer {
     gap: 10px;
 }
 
+/* Tamanho do emoji/ícone dentro do card */
 .home-icon {
     font-size: 2.3rem;
     line-height: 1;
 }
 
+/* Texto do nome do botão ("Produtos", "Categorias", "Movimentações", etc.) */
 .home-label {
     color: #263324;
     font-size: 13px;
@@ -348,6 +402,7 @@ footer {
     text-align: center;
 }
 
+/* Célula central da linha superior que exibe a logo vermelha do SESI */
 .home-logo-centro {
     display: flex;
     align-items: center;
@@ -363,6 +418,7 @@ footer {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+/* Adapta a grade do menu para 2 colunas em telas menores */
 @media (max-width: 1100px) {
     .home-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -371,15 +427,17 @@ footer {
 
     .home-logo-centro {
         grid-column: span 2;
-        order: -1;
+        order: -1; /* Joga a logo para o topo da grade em telas pequenas */
     }
 }
 
+
 /* ==========================================================================
-   5. TELAS DE LISTAGEM / CRUD (TABELAS, PESQUISA E BOTÕES DE AÇÃO)
+   5. TELAS DE LISTAGEM / CRUD (views/produto.ejs, categoria.ejs, usuario.ejs, movimentacao.ejs)
+   Padroniza todas as tabelas de ponta a ponta, com rolagem lateral e barra superior alinhada.
    ========================================================================== */
 
-/* Ativa a rolagem horizontal na própria área da tabela e evita corte nas laterais */
+/* Expande a área central de ponta a ponta e ativa rolagem horizontal quando há tabela */
 .main-content:has(table) {
     background-color: transparent;
     width: 100%;
@@ -389,42 +447,56 @@ footer {
     overflow-x: auto;
 }
 
+/* Remove as linhas verticais laterais nas telas com tabela */
 .container-principal:has(table)::before,
 .container-principal:has(table)::after {
     display: none;
 }
 
-/* Mantém título, barra de pesquisa e logo SESI centralizados mesmo com align-items: stretch */
+/* Mantém a logo SESI e os títulos centralizados */
 .main-content:has(table)::before,
 .main-content:has(table) > h1,
-.main-content:has(table) > h2,
-.main-content:has(table) > div:has(> .form-pesquisa) {
+.main-content:has(table) > h2 {
     align-self: center;
 }
 
-/* Contêiner opcional da tabela com rolagem suave */
+/* Barra superior (Pesquisa à esquerda + Botão Adicionar no canto direito da tabela) */
+.main-content:has(table) > div:has(> .form-pesquisa) {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+/* Igualiza TODOS os contêineres de tabela (.tabela-container e .tabela-containerA) sem quadro escuro */
 .tabela-container,
 .tabela-containerA {
     width: 100%;
     max-width: 100%;
+    background-color: transparent !important;
     overflow-x: auto;
     display: block;
     margin-top: 1rem;
     border-radius: 0.2rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    box-shadow: none;
 }
 
-/* Tabela ocupa 100% em telas grandes, mas preserva largura mínima para rolar no celular */
+/* Padroniza TODAS as tabelas (Produtos, Categorias, Usuários, Movimentações e Estoque) */
 .main-content:has(table) table,
 table {
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
-    margin-top: 1rem;
+    margin-top: 0;
     background-color: rgb(188, 217, 190);
+    border-radius: 0.2rem;
+    overflow: hidden;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
 }
 
+/* Cabeçalho das colunas da tabela */
 thead th {
     font-family: initial;
     background-color: rgb(188, 217, 190);
@@ -433,15 +505,18 @@ thead th {
     text-align: center;
 }
 
+/* Linhas de dados da tabela */
 tbody tr {
     background-color: rgb(192, 203, 192);
     transition: background-color 0.3s ease;
 }
 
+/* Destaque ao passar o mouse sobre uma linha da tabela */
 tbody tr:hover {
     background-color: rgb(136, 142, 164);
 }
 
+/* Células individuais da tabela */
 td {
     padding: 0.75rem;
     border: 1px solid rgb(137, 148, 137);
@@ -449,18 +524,20 @@ td {
     color: gray;
 }
 
+/* Cor dos títulos das telas de Usuários, Categorias e Itens/Produtos */
 .usuario-tabela,
 .titulo-categoria,
 .titulo-itens {
     color: #658c5e;
 }
 
-/* Barra de pesquisa e botão "Adicionar" */
+/* Formulário de busca acima das tabelas */
 .form-pesquisa {
     display: flex;
     gap: 6px;
 }
 
+/* Campo de texto da pesquisa */
 .input-pesquisa {
     width: 100%;
     padding: 0.5rem;
@@ -471,6 +548,7 @@ td {
     box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
+/* Botão da lupa ao lado do campo de pesquisa */
 .botao-pesquisa {
     background-color: #c5d9c4;
     color: #ffffff;
@@ -485,6 +563,7 @@ td {
     background-color: #807f7e;
 }
 
+/* Ajustes de altura e largura da barra de pesquisa nas telas com tabela */
 .main-content:has(table) .form-pesquisa {
     width: 370px;
     max-width: 65%;
@@ -506,7 +585,7 @@ td {
     justify-content: center;
 }
 
-/* Botão verde claro "Adicionar" ao lado da barra de pesquisa */
+/* Botão verde-claro "Adicionar +" posicionado ao lado da barra de pesquisa */
 .main-content:has(table) div:has(> .form-pesquisa) > a,
 .main-content:has(table) div:has(> .form-pesquisa) > button,
 .main-content:has(table) div:has(> .form-pesquisa) > form:not(.form-pesquisa) button,
@@ -531,6 +610,7 @@ td {
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
+/* Insere automaticamente a palavra "Adicionar" antes do símbolo "+" */
 .main-content:has(table) div:has(> .form-pesquisa) > a::before,
 .main-content:has(table) div:has(> .form-pesquisa) > button::before,
 .main-content:has(table) div:has(> .form-pesquisa) > form:not(.form-pesquisa) button::before,
@@ -548,12 +628,13 @@ td {
     transform: translateY(-1px);
 }
 
-/* Botões de ação nas linhas da tabela (Editar / Excluir) */
+/* Alinhamento dos botões Editar/Excluir na última coluna da tabela */
 .form-acoes {
     display: inline-block;
     margin: 0 0.25rem;
 }
 
+/* Estilo base dos botões quadrados de ação na tabela */
 .botao-acao {
     font-size: 1.5rem;
     padding: 0.25rem 0.5rem;
@@ -565,6 +646,7 @@ td {
     text-shadow: 1px 1px #000;
 }
 
+/* Botão amarelo de Editar */
 .botao-acao.editar {
     background-color: #eac589;
 }
@@ -573,6 +655,7 @@ td {
     background-color: #e0a672;
 }
 
+/* Botão vermelho de Excluir */
 .botao-acao.remover {
     background-color: #dc2626;
 }
@@ -581,15 +664,19 @@ td {
     background-color: #b91c1c;
 }
 
+
 /* ==========================================================================
-   6. PAINEL DE CONTROLE (PAINEL.EJS - CARDS DE RESUMO E GRÁFICOS CHART.JS)
+   6. PAINEL GERENCIAL E GRÁFICOS (views/painel.ejs)
    ========================================================================== */
+
+/* Contêiner principal da tela de indicadores e gráficos */
 .painel-container {
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
+/* Grade flexível que organiza os cards de totais e os gráficos lado a lado */
 .dashboard-grid {
     display: flex;
     flex-wrap: wrap;
@@ -597,6 +684,7 @@ td {
     margin-top: 25px;
 }
 
+/* Card individual de indicador numérico (ex.: Total de Produtos, Valor Total) */
 .dashboard-card {
     background-color: #c5d9c4;
     border: 2px solid #364633;
@@ -620,6 +708,7 @@ td {
     color: #364633;
 }
 
+/* Card maior que comporta os gráficos do Chart.js */
 .chart-card {
     flex: 1 1 400px;
     height: 360px;
@@ -630,11 +719,12 @@ td {
     height: 270px !important;
 }
 
+
 /* ==========================================================================
-   7. LANDING PAGE INSTITUCIONAL SESI (HOME.EJS)
+   7. LANDING PAGE INSTITUCIONAL SESI (views/home.ejs)
    ========================================================================== */
 
-/* Libera largura total e remove fundo padrão apenas na Landing Page */
+/* Libera 100% da largura da tela e remove o fundo de alimentos apenas na Landing Page */
 .main-content:has(.landing-page),
 .container-principal:has(.landing-page) {
     width: 100% !important;
@@ -652,13 +742,14 @@ td {
     display: none !important;
 }
 
+/* Contêiner vertical que empilha as 4 seções da página inicial */
 .landing-page {
     width: 100%;
     display: flex;
     flex-direction: column;
 }
 
-/* Seção 1: Hero (Banner principal com refeitório e botão Entrar) */
+/* --- 7.1 Seção Hero (Foto do refeitório + Título + Botão Entrar) --- */
 .lp-hero {
     position: relative;
     width: 100%;
@@ -666,6 +757,7 @@ td {
     display: flex;
     align-items: center;
     padding: 40px 8%;
+    /* Degradê verde-claro à esquerda fundindo suavemente com a foto do refeitório à direita */
     background-image:
         linear-gradient(to right, #d7e6d6 36%, rgba(215, 230, 214, 0.78) 54%, rgba(215, 230, 214, 0) 76%),
         url('/img/refeitorio.jpg');
@@ -694,6 +786,7 @@ td {
     margin-bottom: 28px;
 }
 
+/* Botão branco "Entrar" que leva para /usuarios/login */
 .botao-entrar-home {
     display: inline-block;
     padding: 12px 48px;
@@ -712,7 +805,7 @@ td {
     color: #ffffff;
 }
 
-/* Selo "? by ORYZON" no canto inferior esquerdo da Hero */
+/* Selo "? by ORYZON" fixado no canto inferior esquerdo da primeira seção */
 .selo-oryzon {
     position: absolute;
     bottom: 22px;
@@ -727,6 +820,7 @@ td {
     z-index: 10;
 }
 
+/* Círculo preto com o ponto de interrogação "?" */
 .oryzon-interrogacao {
     width: 24px;
     height: 24px;
@@ -746,6 +840,7 @@ td {
     letter-spacing: 0.5px;
 }
 
+/* Fica roxo (#7c3aed) ao passar o mouse e abre /oryzon ao clicar */
 .selo-oryzon:hover {
     color: #7c3aed;
 }
@@ -755,13 +850,14 @@ td {
     transform: scale(1.1);
 }
 
-/* Divisores horizontais verde-escuros entre seções */
+/* Faixas divisórias verde-escuras entre as seções */
 .lp-divisor {
     width: 100%;
     height: 45px;
     background: linear-gradient(to bottom, #364633 70%, #d7e6d6 100%);
 }
 
+/* Faixa divisória que exibe a logo do SESI à esquerda */
 .lp-divisor-logo {
     height: 60px;
     background: #364633;
@@ -775,7 +871,7 @@ td {
     border-radius: 3px;
 }
 
-/* Seção 2: Programas e Serviços (Carrossel horizontal de 4 cards) */
+/* --- 7.2 Seção Programas e Serviços (Carrossel horizontal de 4 cards) --- */
 .lp-programas {
     width: 100%;
     min-height: 100vh;
@@ -807,6 +903,7 @@ td {
     margin-bottom: 35px;
 }
 
+/* Wrapper que alinha as setas laterais e a faixa de cards */
 .carrossel-wrapper {
     display: flex;
     align-items: center;
@@ -814,6 +911,7 @@ td {
     width: 100%;
 }
 
+/* Botões circulares de avançar/voltar o carrossel */
 .carrossel-seta {
     background-color: #364633;
     color: #ffffff;
@@ -831,6 +929,7 @@ td {
     background-color: #263324;
 }
 
+/* Trilha horizontal rolável dos 4 cards */
 .lp-cards-grid {
     display: flex;
     flex-wrap: nowrap;
@@ -845,6 +944,7 @@ td {
     display: none;
 }
 
+/* Card individual de serviço (imagem no topo + texto verde-escuro na base) */
 .lp-card-servico {
     flex: 0 0 345px;
     background-color: #364633;
@@ -861,6 +961,7 @@ td {
     object-fit: cover;
 }
 
+/* Degradê que sobe levemente sobre a foto do card */
 .lp-card-overlay {
     padding: 24px 22px;
     color: #ffffff;
@@ -883,7 +984,7 @@ td {
     color: #e4ede3;
 }
 
-/* Seção 3: Sobre a Nutrição no SESI-SP (2 colunas + quadro ilustrado) */
+/* --- 7.3 Seção Sobre a Nutrição no SESI-SP (2 colunas + quadro ilustrado) --- */
 .lp-sobre {
     width: 100%;
     min-height: 100vh;
@@ -904,6 +1005,7 @@ td {
     gap: 30px;
 }
 
+/* Coluna esquerda: texto institucional e 3 pilares */
 .lp-sobre-info {
     flex: 1 1 520px;
     text-align: left;
@@ -937,6 +1039,7 @@ td {
     margin-bottom: 34px;
 }
 
+/* Linha dos 3 mini-cards de destaque ("100%", "In Natura", "Inclusão") */
 .lp-pilares {
     display: flex;
     flex-wrap: wrap;
@@ -967,6 +1070,7 @@ td {
     line-height: 1.4;
 }
 
+/* Coluna direita: imagem do quadro-negro com plantinhas */
 .lp-quadro-wrapper {
     flex: 1 1 600px;
     position: relative;
@@ -983,6 +1087,7 @@ td {
     filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.15));
 }
 
+/* Posiciona o texto exatamente dentro da área verde escura da lousa */
 .lp-quadro-texto {
     position: absolute;
     top: 33%;
@@ -1012,7 +1117,7 @@ td {
     color: #f2f7f2;
 }
 
-/* Seção 4: Canal de Atendimento e Formulário Fale Conosco */
+/* --- 7.4 Seção Canal de Atendimento (Fundo de folhas + Formulário Fale Conosco) --- */
 .lp-atendimento {
     width: 100%;
     min-height: 100vh;
@@ -1036,6 +1141,7 @@ td {
     text-align: center;
 }
 
+/* Cartão branco central do formulário de contato */
 .lp-form-card {
     width: 100%;
     max-width: 680px;
@@ -1046,6 +1152,7 @@ td {
     text-align: left;
 }
 
+/* Cabeçalho verde claro dentro do cartão do formulário */
 .lp-form-banner {
     background: linear-gradient(135deg, #e9f4e8 0%, #d4ead3 100%);
     padding: 26px 32px;
@@ -1085,6 +1192,7 @@ td {
     white-space: nowrap;
 }
 
+/* Área interna dos campos do formulário */
 .lp-form-corpo {
     padding: 26px 32px;
 }
@@ -1158,6 +1266,7 @@ td {
     background-color: #ffffff;
 }
 
+/* Botão verde "Enviar Solicitação" */
 .lp-btn-enviar {
     margin-top: 14px;
     padding: 13px;
@@ -1174,6 +1283,7 @@ td {
     background-color: #215226;
 }
 
+/* Rodapé interno do cartão com os 5 blocos de Informações da Unidade */
 .lp-info-unidade {
     margin-top: 26px;
     padding-top: 18px;
@@ -1213,9 +1323,12 @@ td {
     line-height: 1.35;
 }
 
+
 /* ==========================================================================
-   8. PÁGINA INSTITUCIONAL DA EMPRESA DESENVOLVEDORA (ORYZON.EJS)
+   8. PÁGINA INSTITUCIONAL DA EMPRESA DESENVOLVEDORA (views/oryzon.ejs)
    ========================================================================== */
+
+/* Fundo escuro da página independente da ORYZON (sem o layout do SESI) */
 body.oryzon-body {
     margin: 0;
     padding: 0;
@@ -1231,7 +1344,7 @@ body.oryzon-body {
     color: #ffffff;
 }
 
-/* Cabeçalho fixo da página Oryzon */
+/* Barra de navegação fixa no topo da página ORYZON */
 .oryzon-header {
     width: 100%;
     display: flex;
@@ -1245,6 +1358,7 @@ body.oryzon-body {
     z-index: 30;
 }
 
+/* Logo e ícone roxo da ORYZON no canto superior esquerdo */
 .oryzon-logo {
     display: flex;
     align-items: center;
@@ -1256,6 +1370,7 @@ body.oryzon-body {
     color: #ffffff;
 }
 
+/* Menu de âncoras (HOME, SERVIÇOS, SOBRE NÓS, CONTATO) */
 .oryzon-nav {
     display: flex;
     align-items: center;
@@ -1275,6 +1390,7 @@ body.oryzon-body {
     color: #a855f7;
 }
 
+/* Botão contornado roxo "← Voltar ao site" */
 .oryzon-voltar-sesi {
     border: 1px solid #8b5cf6;
     padding: 6px 14px;
@@ -1287,7 +1403,7 @@ body.oryzon-body {
     color: #ffffff !important;
 }
 
-/* Seções em tela cheia da página Oryzon */
+/* Seções em tela inteira (100vh) da página ORYZON */
 .oryzon-sec {
     width: 100%;
     min-height: 100vh;
@@ -1302,7 +1418,7 @@ body.oryzon-body {
     border-top: 1px solid rgba(139, 92, 246, 0.22);
 }
 
-/* Cabeçalhos de marca (principal e secundários) */
+/* Emblema grande e título central da primeira seção ORYZON */
 .oryzon-hero-centro {
     text-align: center;
     margin-bottom: 50px;
@@ -1327,6 +1443,7 @@ body.oryzon-body {
     line-height: 1.55;
 }
 
+/* Cabeçalhos de marca repetidos no topo das seções 2, 3 e 4 */
 .oryzon-hero-mini {
     text-align: center;
     margin-bottom: 45px;
@@ -1351,7 +1468,7 @@ body.oryzon-body {
     line-height: 1.5;
 }
 
-/* Seção 1: Bloco de destaque e Objetivos */
+/* Faixa com borda roxa à esquerda ("Tecnologia inteligente que expande os limites...") */
 .oryzon-bloco-destaque {
     width: 100%;
     background: linear-gradient(90deg, rgba(124, 58, 237, 0.22), rgba(17, 12, 28, 0.85));
@@ -1373,6 +1490,7 @@ body.oryzon-body {
     line-height: 1.5;
 }
 
+/* Bloco de duas colunas: "Nosso Objetivo" à esquerda e caixa "Por que ORYZON?" à direita */
 .oryzon-objetivo-grid {
     width: 100%;
     display: flex;
@@ -1406,6 +1524,7 @@ body.oryzon-body {
     color: #e5e7eb;
 }
 
+/* Caixa translúcida roxa "Por que ORYZON?" */
 .oryzon-obj-dir {
     flex: 1 1 340px;
     background-color: rgba(139, 92, 246, 0.08);
@@ -1434,7 +1553,7 @@ body.oryzon-body {
     margin-right: 8px;
 }
 
-/* Seção 2: Cards de Serviços Oferecidos */
+/* Seção 2 ORYZON: Grade dos 3 cards de Serviços Oferecidos */
 .oryzon-subtitulo-sec {
     font-size: 30px;
     margin-bottom: 28px;
@@ -1481,7 +1600,7 @@ body.oryzon-body {
     line-height: 1.55;
 }
 
-/* Seção 3: Textos institucionais (Nossa História e O Que Nos Move) */
+/* Seção 3 ORYZON: Textos institucionais ("Nossa História e Propósito" e "O Que Nos Move") */
 .oryzon-texto-longo {
     width: 100%;
 }
@@ -1499,7 +1618,7 @@ body.oryzon-body {
     margin-bottom: 16px;
 }
 
-/* Seção 4: Contatos e Rodapé Oryzon */
+/* Seção 4 ORYZON: Links de e-mail, WhatsApp e Instagram */
 .oryzon-contato-box h2 {
     font-size: 30px;
     margin-bottom: 28px;
@@ -1535,6 +1654,7 @@ body.oryzon-body {
     font-size: 24px;
 }
 
+/* Rodapé exclusivo da página ORYZON */
 .oryzon-footer {
     width: 100%;
     text-align: center;
@@ -1545,3 +1665,92 @@ body.oryzon-body {
     font-weight: bold;
     letter-spacing: 2px;
 }
+/* ==========================================================================
+   9. AJUSTES RESPONSIVOS PARA CELULAR (ORYZON E QUADRO DA LANDING PAGE)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    /* --- 9.1 Menu da ORYZON no celular: esconde os links e deixa só Logo + Voltar --- */
+    .oryzon-header {
+        padding: 14px 5%;
+    }
+
+    .oryzon-nav a:not(.oryzon-voltar-sesi) {
+        display: none;
+    }
+
+    .oryzon-voltar-sesi {
+        font-size: 12px;
+        padding: 7px 14px;
+        white-space: nowrap;
+    }
+
+    /* --- 9.2 Quadro-negro da Landing Page: mantém o texto 100% dentro da lousa --- */
+    .lp-quadro-wrapper {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .lp-img-quadro {
+        width: 125%;
+        max-width: none;
+    }
+
+    .lp-quadro-texto {
+        top: 32%;
+        left: 25%;
+        right: 25%;
+        bottom: 27%;
+    }
+
+    .lp-quadro-texto h3 {
+        font-size: clamp(11px, 3.2vw, 15px);
+        margin-bottom: 4px;
+        padding-bottom: 3px;
+    }
+
+    .lp-quadro-texto p {
+        font-size: clamp(8.5px, 2.3vw, 11px);
+        line-height: 1.3;
+        margin-bottom: 4px;
+    }
+}
+/* --- 9.3 Barra de pesquisa e Botão Adicionar no celular (separados nos cantos) --- */
+    .main-content:has(table) {
+        padding: 20px 14px 50px 14px;
+    }
+
+    .main-content:has(table) > div:has(> .form-pesquisa) {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .main-content:has(table) .form-pesquisa {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .main-content:has(table) .input-pesquisa {
+        height: 40px;
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .main-content:has(table) .botao-pesquisa {
+        height: 40px;
+        padding: 0 12px;
+    }
+
+    .main-content:has(table) div:has(> .form-pesquisa) > a,
+    .main-content:has(table) div:has(> .form-pesquisa) > button,
+    .main-content:has(table) div:has(> .form-pesquisa) > form:not(.form-pesquisa) button,
+    .main-content:has(table) div:has(> .form-pesquisa) > form:not(.form-pesquisa) a,
+    .main-content:has(table) .botao-incluir {
+        height: 40px;
+        padding: 0 14px;
+        font-size: 13px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
