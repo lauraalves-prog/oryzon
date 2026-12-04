@@ -1,18 +1,17 @@
-<h1 class="titulo-categoria">Estoque Atual</h1>
-<div class="header-content">
+<h1 class="titulo-tabelas">Estoque Atual</h1>
+<div class="barra-pesquisa">
     <form action="/movimentacoes/pesquisar_estoque" method="post" class="form-pesquisa">
         <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa">
         <button class="botao-pesquisa">&#128270;</button>
     </form>
 </div>
+
 <% if (mensagem) { %>
-    <P class="mensagem-alerta">
-        <<%= mensagem %>
-    </P> 
+    <p class="mensagem-alerta"><%= mensagem %></p>
 <% } %>
+
 <div class="tabela-container">
-    <!-- Apagar esse div no projeto semestral -->
-     <table>
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -29,5 +28,5 @@
                 </tr>
             <% }) %>
         </tbody>
-     </table>
+    </table>
 </div>

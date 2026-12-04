@@ -1,18 +1,18 @@
-<h1 class="titulo-categoria">Movimentações</h1>
-<div class="header-content">
+<h1 class="titulo-tabelas">Movimentações</h1>
+<div class="barra-pesquisa">
     <form action="/movimentacoes/pesquisar" method="post" class="form-pesquisa">
         <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa">
         <button class="botao-pesquisa">&#128270;</button>
     </form>
     <form action="/movimentacoes/nova_movimentacao" method="get">
-        <button class="botao-acao botao-incluir">&#43;</button>
+        <button class="btn-adicionar">Adicionar +</button>
     </form>
 </div>
+
 <% if (mensagem) { %>
-    <p class="mensagem-alerta">
-        <%= mensagem %>
-    </p>
+    <p class="mensagem-alerta"><%= mensagem %></p>
 <% } %>
+
 <div class="tabela-container">
     <table>
         <thead>

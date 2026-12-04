@@ -1,24 +1,25 @@
-    <h1 class="titulo-categoria">Categorias</h1>
-<div class="header-content">
+<h1 class="titulo-tabelas">Categorias</h1>
+<div class="barra-pesquisa">
     <form action="/categorias/pesquisar" method="post" class="form-pesquisa">
         <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa">
-        <button class="botao-pesquisa">&#128270</button>
+        <button class="botao-pesquisa">&#128270;</button>
     </form>
     <form action="nova_categoria" method="get">
-        <button class="botao-acao">&#43;</button>
+        <button class="btn-adicionar">Adicionar +</button>
     </form>
 </div>
+
 <% if (mensagem) { %>
-    <p class="mensagem-alerta">
-        <%= mensagem %>
-    </p>
+    <p class="mensagem-alerta"><%= mensagem %></p>
 <% } %>
+
+<div class="tabela-container">
     <table>
         <thead>
             <tr>
-                <td>ID</td>
-                <td>Nome</td>
-                <td>Ações</td>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -30,7 +31,7 @@
                         <form action="/categorias/alterar/<%= categoria.id_categoria %>" method="get" class="form-acoes">
                             <button class="botao-acao editar">&#128393;</button>
                         </form>
-                        <form action="/categorias/excluir/<%= categoria.id_categoria %>" method="post" class="form-acoes" onsubmit="return confirm ('Tem certeza que deseja excluir essa categoria?')">
+                        <form action="/categorias/excluir/<%= categoria.id_categoria %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir essa categoria?')">
                             <button class="botao-acao remover">&#128465;</button>
                         </form>
                     </td>
@@ -38,3 +39,4 @@
             <% }) %>
         </tbody>
     </table>
+</div>

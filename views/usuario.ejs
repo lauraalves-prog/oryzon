@@ -1,21 +1,19 @@
-<h1 class="usuario-tabela">Usuários</h1>
-<div class="header-content">
+<h1 class="titulo-tabelas">Usuários</h1>
+<div class="barra-pesquisa">
     <form action="/usuarios/pesquisar" method="post" class="form-pesquisa">
-        
         <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa">
         <button class="botao-pesquisa">&#128270;</button>
     </form>
-    
     <form action="novo_usuario" method="get">
-        <button class="botao-acao">&#43;</button>
+        <button class="btn-adicionar">Adicionar +</button>
     </form>
 </div>
 
 <% if (mensagem) { %>
-    <p class="mensagem-alerta">
-        <%= mensagem %>
-    </p>
+    <p class="mensagem-alerta"><%= mensagem %></p>
 <% } %>
+
+<div class="tabela-container">
     <table>
         <thead>
             <tr>
@@ -31,7 +29,7 @@
                     <td><%= usuario.id_usuario %></td>
                     <td><%= usuario.nome %></td>
                     <td><%= usuario.usuario %></td>
-                    <td class="acoes">
+                    <td>
                         <form action="/usuarios/alterar/<%= usuario.id_usuario %>" method="get" class="form-acoes">
                             <button class="botao-acao editar">&#128393;</button>
                         </form>
@@ -43,3 +41,4 @@
             <% }) %>
         </tbody>
     </table>
+</div>
