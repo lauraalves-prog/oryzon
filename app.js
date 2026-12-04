@@ -1,15 +1,14 @@
 const express = require('express');
 const session = require('express-session');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('../conexao');
 const rota_usuario = require('./routes/usuarios');
 const rota_categoria = require('./routes/categorias');
 const rota_produto = require('./routes/produtos');
 const rota_movimentacao = require('./routes/movimentacoes');
 const rota_painel = require('./routes/painel');
 const expressLayouts = require('express-ejs-layouts');
-//--------------------------------------------------//
-const PgStore = require('connect-pg-simple')(session);
-const bd = require('../conexao');
-//
+
 app.set('trust proxy', 1);
 app.use(session({
 store: new PgStore({ pool: bd, tableName: 'session',
