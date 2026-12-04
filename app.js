@@ -82,3 +82,5 @@ if (!process.env.VERCEL) {
         console.log(`Servidor executando em: http://localhost:${port}` );
     });
 }
+
+module.exports = app;
