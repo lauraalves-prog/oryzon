@@ -7,7 +7,6 @@ const rota_movimentacao = require('./routes/movimentacoes');
 const rota_painel = require('./routes/painel');
 const expressLayouts = require('express-ejs-layouts');
 //--------------------------------------------------//
-const session = require('express-session');
 const PgStore = require('connect-pg-simple')(session);
 const bd = require('../conexao');
 //
