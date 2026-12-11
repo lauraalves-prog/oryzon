@@ -123,7 +123,7 @@ footer {
     flex-direction: column; /* Empilha badge SESI e cartão */
     align-items: center; /* Centraliza horizontalmente */
     justify-content: center; /* Centraliza verticalmente */
-    padding: 20px; /* Espaçamento interno */
+    padding: 30px 20px 60px 20px; /* [ALTERADO] Respiro extra embaixo para não cortar formulários altos no rodapé */
 }
 
 .main-content::before {
@@ -403,6 +403,12 @@ td {
     color: #444444; /* Cinza-escuro legível */
 }
 
+/* [NOVO] Mantém os botões de Editar e Excluir sempre lado a lado na mesma linha */
+td:last-child {
+    white-space: nowrap; /* Proíbe quebra de linha entre os botões */
+    width: 110px; /* Garante largura padronizada em todas as tabelas */
+}
+
 .img-tabela {
     width: 3rem; /* Largura padronizada das fotos nas tabelas */
     height: 3rem; /* Altura padronizada das fotos nas tabelas */
@@ -410,9 +416,11 @@ td {
     border-radius: 4px; /* Cantos levemente arredondados */
 }
 
+/* [ALTERADO] Alinhamento vertical e espaçamento uniforme entre os botões */
 .form-acoes {
     display: inline-block; /* Mantém botões Editar e Excluir lado a lado */
-    margin: 0 4px; /* Espaço entre eles */
+    margin: 0 3px; /* Espaço igual entre eles */
+    vertical-align: middle; /* Alinha perfeitamente na mesma altura */
 }
 
 .botao-acao {
